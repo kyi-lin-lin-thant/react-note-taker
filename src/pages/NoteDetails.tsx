@@ -1,6 +1,7 @@
-import { redirect, useLoaderData, type ActionFunctionArgs, type LoaderFunctionArgs } from "react-router";
+import { redirect, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { getNote } from "../utils/storage";
 import { useEffect } from "react";
+import type { Note } from "../types";
 
 export const noteDetailLoader = ({params}: LoaderFunctionArgs) => {
     if (!params.id) throw redirect("/");

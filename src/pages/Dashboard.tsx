@@ -1,6 +1,7 @@
 import { Link, useLoaderData } from "react-router";
 import { getNotes } from "../utils/storage";
 import { useState } from "react";
+import type { Note } from "../types";
 
 export const dashboardLoader = () => {
   return getNotes();
