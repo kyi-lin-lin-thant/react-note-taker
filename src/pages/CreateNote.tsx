@@ -1,0 +1,51 @@
+import { useEffect, useRef } from "react";
+import { Form, redirect } from "react-router";
+import { saveNote } from "../utils/storage";
+import type { ActionFunctionArgs } from "react-router";
+
+export const createNoteAction = async({request}:ActionFunctionArgs) => {
+    const formData = await request.formData();
+
+    const title = formData.get("title") as string;
+    const content = formData.get("content") as string;
+
+    saveNote({title, content});
+    return redirect("/");
+}
+
+function CreateNote() {
+  const titleInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    titleInputRef.current?.focus();
+  }, []);
+
+  return (
+    <div>
+        <h2 className="text-2xl font-bold mb-5">Create new Note</h2>
+        <Form method="post" className="space-y-4">
+            <div>
+            <label className="block text-sm mb-1">Title</label>
+            <input
+                ref={titleInputRef}
+                name="title"
+                required
+                className="w-full p-2 border rounded-md border-zinc-800 dark:bg-zinc-900 dark:border-zinc-800"
+            />
+            </div>
+            <div>
+            <label className="block text-sm mb-1">Content</label>
+            <textarea
+                name="content"
+                rows={5}
+                required
+                className="w-full p-2 border rounded-md border-zinc-800 dark:bg-zinc-900 dark:border-zinc-800"
+            ></textarea>
+            </div>
+            <button type="submit" className="mt-5 border rounded-md font-medium px-4 py-2 bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">Save Note</button>
+        </Form>
+    </div>
+  );
+}
+
+export default CreateNote;
